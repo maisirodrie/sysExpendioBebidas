@@ -59,7 +59,7 @@ const getFriendlyFileName = (filename) => {
 const getMappedFileKeys = (expendio, persona) => {
     if (expendio === "Local Comercial") {
         if (persona === "Física") return ["notaSolicitud", "habilitacionMunicipal", "actaInspeccion", "ddjjDistancias", "ddjjHigiene", "fotocopiaDni", "informeSocioAmbiental", "certificadoAntecedentes", "propiedadInmueble", "planContingencia"];
-        if (persona === "Jurídica") return ["notaSolicitudJuridica", "habilitacionMunicipalJuridica", "estatutoSocial", "actaAsamblea", "actaComisionDirectiva", "ddjjDistanciasJuridica", "fotocopiaDniAutorizado", "certificadoAntecedentesAutorizado", "informeSocioAmbientalJuridica", "medidasSeguridad", "planContingenciaJuridica"];
+        if (persona === "Jurídica") return ["notaSolicitudJuridica", "habilitacionMunicipalJuridica", "estatutoSocial", "actaAsamblea", "actaComisionDirectiva", "ddjjDistanciasJuridica", "fotocopiaDniAutorizado", "certificadoAntecedentesAutorizado", "medidasSeguridad", "planContingenciaJuridica"];
     }
     if (expendio === "Evento Particular") return ["paseElevacionIntendente", "autorizacionMunicipal", "fotocopiaDniEvento", "certificadoAntecedentesEvento", "autorizacionPropietario"];
     if (expendio === "Intendencia") return ["paseElevacionIntendente"];

@@ -211,7 +211,7 @@ function RegisterPage() {
       // Requisitos de Local Comercial (Jurídica)
       "notaSolicitudJuridica", "habilitacionMunicipalJuridica", "estatutoSocial",
       "actaAsamblea", "actaComisionDirectiva", "ddjjDistanciasJuridica",
-      "fotocopiaDniAutorizado", "certificadoAntecedentesAutorizado", "informeSocioAmbientalJuridica",
+      "fotocopiaDniAutorizado", "certificadoAntecedentesAutorizado",
       "medidasSeguridad", "planContingenciaJuridica"
     ];
 
