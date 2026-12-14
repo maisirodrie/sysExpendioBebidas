@@ -409,27 +409,27 @@ function RegisterPage() {
               <tbody className="divide-y divide-gray-100">
                 <tr className="hover:bg-gray-50/50 transition">
                   <td className="py-2.5 px-4 font-medium text-gray-800">Eventos Temporarios</td>
-                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 26.389,00</td>
+                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 27.929,00</td>
                 </tr>
                 <tr className="hover:bg-gray-50/50 transition bg-gray-50/30">
                   <td className="py-2.5 px-4 font-medium text-gray-800">Kioskos</td>
-                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 71.970,00</td>
+                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 76.170,00</td>
                 </tr>
                 <tr className="hover:bg-gray-50/50 transition">
                   <td className="py-2.5 px-4 font-medium text-gray-800">MiniMercados</td>
-                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 79.167,00</td>
+                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 83.787,00</td>
                 </tr>
                 <tr className="hover:bg-gray-50/50 transition bg-gray-50/30">
                   <td className="py-2.5 px-4 font-medium text-gray-800">Supermercados</td>
-                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 88.763,00</td>
+                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 93.943,00</td>
                 </tr>
                 <tr className="hover:bg-gray-50/50 transition">
                   <td className="py-2.5 px-4 font-medium text-gray-800">Locales Bailables, Bares, Pub</td>
-                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 95.960,00</td>
+                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 101.560,00</td>
                 </tr>
                 <tr className="hover:bg-gray-50/50 transition bg-gray-50/30">
                   <td className="py-2.5 px-4 font-medium text-gray-800">Otros (No definidos anteriormente)</td>
-                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 79.167,00</td>
+                  <td className="py-2.5 px-4 text-right font-semibold text-gray-900">$ 83.787,00</td>
                 </tr>
               </tbody>
             </table>
