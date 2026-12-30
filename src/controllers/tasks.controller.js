@@ -449,21 +449,31 @@ export const updateTasks = async (req, res) => {
         const task = await Task.findById(id);
         if (!task) return res.status(404).json({ message: "Tarea no encontrada" });
 
-        // --- Lógica de validación de estado y permisos (Se mantiene) ---
+        // --- Lógica de validación de estado y permisos ---
         const finalStates = ['aprobado', 'finalizado', 'rechazado'];
-        if (finalStates.includes(task.estado) && userRole !== 'admin' && userRole !== 'juridicos' && userRole !== 'editor') {
+        const rolesAllowedFinalEdit = ['admin', 'juridicos', 'editor', 'mesa'];
+        if (finalStates.includes(task.estado) && !rolesAllowedFinalEdit.includes(userRole)) {
             return res.status(403).json({
                 message: "El expediente no puede ser editado, por favor contactar al administrador del sistema."
             });
         }
-        if (updateData.nroexpediente && userRole !== 'mesa' && userRole !== 'admin') {
+
+        const currentNroExp = Array.isArray(task.nroexpediente)
+            ? (task.nroexpediente[task.nroexpediente.length - 1] || "").trim()
+            : (task.nroexpediente || "").trim();
+        const incomingNroExp = typeof updateData.nroexpediente === "string"
+            ? updateData.nroexpediente.trim()
+            : undefined;
+        const nroExpChanged = incomingNroExp !== undefined && incomingNroExp !== currentNroExp;
+
+        if (nroExpChanged && !['mesa', 'admin', 'editor'].includes(userRole)) {
             return res.status(403).json({ message: "No tienes permiso para actualizar el número de expediente." });
         }
-        
-        // --- LÓGICA de VALIDACIÓN de nroexpediente (Se mantiene) ---
-        if (updateData.nroexpediente && updateData.nroexpediente !== task.nroexpediente) {
+
+        // --- LÓGICA de VALIDACIÓN de nroexpediente ---
+        if (nroExpChanged && incomingNroExp !== "") {
             const existingTask = await Task.findOne({
-                nroexpediente: updateData.nroexpediente,
+                nroexpediente: incomingNroExp,
                 _id: { $ne: id }
             });
             if (existingTask) {
@@ -471,6 +481,7 @@ export const updateTasks = async (req, res) => {
                     message: "El número de expediente ya existe. El correlativo debe ser único para el organismo y el año." 
                 });
             }
+            updateData.nroexpediente = incomingNroExp;
         }
         // --- FIN DE LA LÓGICA DE VALIDACIÓN ---
 

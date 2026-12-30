@@ -449,9 +449,12 @@ function TaskFormPageEdit() {
         } catch (error) {
             Swal.close();
             console.error("Error al actualizar el registro:", error);
+            const errorMessage =
+                error?.response?.data?.message ||
+                "Ocurrió un error al actualizar el registro. Por favor, inténtelo de nuevo.";
             Swal.fire({
                 title: "Error",
-                text: "Ocurrió un error al actualizar el registro. Por favor, inténtelo de nuevo.",
+                text: errorMessage,
                 icon: "error",
             });
         }
